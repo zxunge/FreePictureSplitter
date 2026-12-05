@@ -9,18 +9,21 @@ jobs:
     runs-on: windows-2025
 
     steps:
-    - name: Install Qt
-      uses: jurplel/install-qt-action@v4
+    - name: Setup MSYS2 Environment
+      uses: msys2/setup-msys2@v2
       with:
-        version: 6.10.*
-        arch: win64_msvc2022_64
-        install-deps: true
-        modules: "qtimageformats"
-        setup-python: false
-        
-    - name: Setup CMake
-      uses: jwlawson/actions-setup-cmake@v2
-      
+        msystem: clang64
+        update: true
+        location: D:\
+        pacboy: >-
+          toolchain:p
+          cmake:p
+          ninja:p
+          qt6-base:p
+          qt6-tools:p
+          qt6-svg:p
+          qt6-translations:p
+
     - name: Checkout
       uses: actions/checkout@v7
       with:
@@ -28,24 +31,22 @@ jobs:
         path: FreePictureSplitter
         submodules: recursive
         fetch-depth: 1
-      
+
     - name: Build
-      shell: pwsh
-      env:
-        VCINSTALLDIR: 'C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC'
+      shell: msys2 {0}
       run: |
         cd FreePictureSplitter/
         # We do not want PCH to be enabled when building on GitHub Action
-        cmake -DWITH_PCH=OFF -DCMAKE_INSTALL_PREFIX=D:\FreePictureSplitter -B build .
-        cmake --build build -j --config Release
-        cmake --install build --config Release
-        cp -Force LICENSE D:\FreePictureSplitter\
+        cmake -DWITH_PCH=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/d/FreePictureSplitter -B build .
+        cmake --build build -j
+        cmake --install build
 
     - name: Create an installer using Inno Setup
       shell: pwsh
       run: |
+        cp -Force FreePictureSplitter/LICENSE D:\FreePictureSplitter\
         choco install -y innosetup
-        iscc /O. /FFreePictureSplitter-setup-win64 FreePictureSplitter/dist/setup-win64.iss /DMyAppPath="D:\FreePictureSplitter"
+        iscc /O. /FFreePictureSplitter-setup-win64 FreePictureSplitter/dist/setup-win64.iss /DMINGW /DMyAppPath="D:\FreePictureSplitter"
 
     - name: Upload the installer
       uses: actions/upload-artifact@v7
