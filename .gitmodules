@@ -1,9 +1,9 @@
 [submodule "lib/qlementine"]
 	path = lib/qlementine
-	url = https://github.com/zxunge/qlementine.git
+	url = https://github.com/oclero/qlementine.git
 [submodule "lib/reflect-cpp"]
 	path = lib/reflect-cpp
-	url = https://github.com/getml/reflect-cpp.git
+	url = https://github.com/munich-data-engineering/reflect-cpp.git
 [submodule "lib/qwindowkit"]
 	path = lib/qwindowkit
 	url = https://github.com/stdware/qwindowkit.git
