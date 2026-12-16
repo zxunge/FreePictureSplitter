@@ -40,6 +40,8 @@ jobs:
         cmake -DWITH_PCH=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/d/FreePictureSplitter -B build .
         cmake --build build -j
         cmake --install build
+        # Patch the C++ Runtime
+        cp -f /clang64/bin/libc++.dll /d/FreePictureSplitter/
 
     - name: Create an installer using Inno Setup
       shell: pwsh
