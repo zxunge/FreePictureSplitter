@@ -13,6 +13,7 @@
 #include <QFont>
 #include <QPropertyAnimation>
 #include <QPixmap>
+#include <QIcon>
 #include <QDesktopServices>
 #include <QUrl>
 #include <QApplication>
@@ -25,7 +26,7 @@ AboutDialog::AboutDialog(QWidget *parent)
     auto mainLayout = new QVBoxLayout(this);
 
     auto iconLabel = new QLabel(this);
-    iconLabel->setPixmap(QPixmap(u":/icons/fps.ico"_s).scaled(64, 64, Qt::KeepAspectRatio));
+    iconLabel->setPixmap(QIcon(u":/icons/fps.ico"_s).pixmap(64, 64));
 
     auto titleLabel = new QLabel(qAppName(), this);
     auto titleFont = titleLabel->font();
