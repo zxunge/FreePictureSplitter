@@ -32,7 +32,6 @@ if(DEPLOY_WINDOWS)
     set(CMAKE_INSTALL_LIBEXECDIR "libexec")
 endif()
 
-set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
 add_subdirectory(qwindowkit EXCLUDE_FROM_ALL)
 add_subdirectory(qwindowkit/examples/shared/widgetframe)
 add_subdirectory(tools)
